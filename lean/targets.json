@@ -24,6 +24,30 @@
           "value": "该命题仅凭次数即可确定这个复系数形式级数各项的奇偶性。其整系数级数模 $2$ 化简为 $\\sum_{k\\ge 0}x^{k(k+2)}$。"
         }
       },
+      "review": {
+        "boundary_cases": "At N=0 the window has only m=0 and gives constant coefficient one. The integer witness is one and k=0 verifies the index condition.",
+        "correspondence": {
+          "conclusion": "At every degree the complex coefficient equals an integer cast to ℂ. That integer is odd exactly when some natural k satisfies N=k(k+2).",
+          "correspondence": "The three frozen Lean definitions encode the absolute placement of each power and the inverse, the coefficient window, and the integer equality conjoined with the biconditional. The accepted Chinese congruence agrees with integer Odd.",
+          "definitions": "Use the formal series ring over ℂ, the imaginary unit, the literal powered quotient with leading power m, and the finite coefficient window from zero through N.",
+          "hypotheses": "N is a natural number. The denominator is a formal unit by construction, and integrality belongs to the conclusion. The target has no additional side conditions.",
+          "reviewer": "site-review-5LnqSapwUTYsaRE8tY5hdzW5ukmuzygc2a17__fV-ic",
+          "scope": "The target covers A324300 integrality and shifted-square parity. Companion A323689 and the sign, vanishing, prime-index and alternate-series statements have separate source coordinates.",
+          "source_statement": "A324300 NAME and FORMULA (1) give the series. COMMENTS line 2 gives the only-if conjecture, and the first term FORMULA gives the converse."
+        },
+        "dependencies": "The frozen definitions use Mathlib power-series operations and integer parity. The solution cites the separately pinned TrureTuring theorem for the same proposition.",
+        "domains": "The series is formal over the complex numbers. N, m and k are natural numbers including zero, and the coefficient representative z is an ordinary integer.",
+        "evidence": {
+          "audit_sha256": "945d39e3b1215b5df24afd74bb935900e1dfb95a7fb3aab5826f9e075505ad4b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "70c89176dedbc2f138339db8a1d429e243a7c857579663af91a0f423c8b9f833"
+        },
+        "nonvacuity": "The literal series has a coefficient at every degree. The source example gives one at degree zero and zero at degree one, exhibiting both types of index.",
+        "preparer": "site-publication-98bc4fd91ebd0c97a026a1dd8a0206e86f6b778f",
+        "reviewer": "site-review-5LnqSapwUTYsaRE8tY5hdzW5ukmuzygc2a17__fV-ic",
+        "source_sha256": "9214f52e9e2dc793bb21c5e6ce09278cf69eb0b813107536a77f7664bfd3fbfb",
+        "target_digest": "a9032ab1c19fe5478a22ee6a0c1a0fcf95a9c02a9fd02064943b80b1daf3fe45"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "98bc4fd91ebd0c97a026a1dd8a0206e86f6b778f",
         "sha256": "9214f52e9e2dc793bb21c5e6ce09278cf69eb0b813107536a77f7664bfd3fbfb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a9032ab1c19fe5478a22ee6a0c1a0fcf95a9c02a9fd02064943b80b1daf3fe45"
     }
   }
