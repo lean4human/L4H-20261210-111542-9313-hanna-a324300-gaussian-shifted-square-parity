@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At m=0 the leading and outer numerator factors are one. The summand is the inverse of 1+iX and has constant coefficient one.",
+      "clause": "formal-summand",
+      "conclusion": "The leading power is m, the interior powers are m+1, and the outer numerator and denominator powers are m and m+1. Multiplication by the inverse of the powered denominator gives the quotient.",
+      "definitions": "PowerSeries ℂ, X and C Complex.I represent the complex formal power-series ring, indeterminate and imaginary unit.",
+      "dependencies": "The definition uses Mathlib formal power-series multiplication, constants and inversion to realize the literal quotient.",
+      "hypotheses": "The powered denominator has constant coefficient one because m+1 is positive. It is a unit for every natural m.",
+      "nonvacuity": "The unit constant coefficient guarantees a meaningful inverse for each m, including the first summation index.",
+      "quantifiers": "FORMULA (1) sums over every natural m starting at zero. The Lean summand takes the same arbitrary natural m.",
+      "scope_and_credit": "Hanna’s A324300 NAME and FORMULA (1) supply this plus-i presentation. It fixes the series used by the parity target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0 the range contains exactly m=0, so the constant term follows directly from the literal series.",
+      "clause": "coefficient-window",
+      "conclusion": "This finite coefficient sum realizes the literal locally finite series in FORMULA (1), since every omitted m exceeds N.",
+      "definitions": "PowerSeries.mk assigns the sum of the degree-N coefficients of these summands to the degree-N series coefficient.",
+      "dependencies": "The coefficient model uses PowerSeries.mk, coeff and Finset.range applied to hannaA324300Summand, all in the complex series ring.",
+      "hypotheses": "The formal inverse and numerator have only nonnegative powers. Multiplication by X^m forces zero coefficient below degree m.",
+      "nonvacuity": "Every degree has a nonempty finite range containing m=0. Coefficients are defined formally without a convergence hypothesis.",
+      "quantifiers": "At every natural degree N, Finset.range (N + 1) includes exactly the natural m from zero through N.",
+      "scope_and_credit": "The window implements Hanna’s A324300 series coefficientwise. Its first term uses the same expression used at all m.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is within the universal binder and has integer witness one, as shown by the constant coefficient of the summand at m=0.",
+      "clause": "integer-coefficient",
+      "conclusion": "The first conjunct identifies the coefficient as an ordinary integer. The second conjunct applies integer parity to that same witness.",
+      "definitions": "The extracted coefficient is complex. The equality compares it to the same ordinary integer z via the canonical cast into ℂ.",
+      "dependencies": "The equality uses the coefficient from the literal finite window and the integer-to-complex cast.",
+      "hypotheses": "Integrality is an obligation of the existential statement. Its only input is the natural degree of the fixed series.",
+      "nonvacuity": "For every N the witness must satisfy an actual coefficient equality in ℂ, which determines its value through the injective integer cast.",
+      "quantifiers": "The quantifier order is ∀ N : ℕ followed by ∃ z : ℤ. The integer witness may depend on the degree and must exist for each N.",
+      "scope_and_credit": "The entry observes reality and discusses ordinary integer parity. The target makes integrality explicit, and the pinned TrureTuring declaration proves it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0 the witness is z=1 and k=0. At N=1 the source lists coefficient zero and no k satisfies the index condition.",
+      "clause": "odd-support-both-directions",
+      "conclusion": "The forward implication is the COMMENTS conjecture about odd coefficients. The converse is the first term FORMULA, giving oddness at every k(k+2).",
+      "definitions": "Odd is applied to the integer witness from the coefficient equality. Chinese congruence to one modulo two expresses the same integer predicate.",
+      "dependencies": "The biconditional uses the same z as the complex coefficient equality and uses arithmetic over natural k and N.",
+      "hypotheses": "The biconditional is part of the same assertion of existence and integrality for every degree, with no independent side hypothesis.",
+      "nonvacuity": "Degrees zero and three are on the support and degree one is off it, so both types of indices occur in the universal assertion.",
+      "quantifiers": "At every natural N and its integer witness z the index test quantifies over natural k, including zero.",
+      "scope_and_credit": "A324300 credits Hanna for the source claim. Only the forward implication is marked conjectural, and the pinned TrureTuring result proves both implications with integrality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source OFFSET starts at zero and EXAMPLE begins with one, matching the formal sum and the quantified Lean target.",
+      "clause": "degree-zero",
+      "conclusion": "The degree-zero coefficient has integer witness one and is odd. The support condition holds with the natural witness k=0.",
+      "definitions": "At N=0 Finset.range 1 contains only m=0. That summand is the inverse of 1+iX, of constant coefficient one.",
+      "dependencies": "The case follows from the literal summand and the singleton range at degree zero. The coefficient rule is uniform in N.",
+      "hypotheses": "The formal inverse exists at m=0 because the denominator has constant coefficient one. The natural domains admit zero.",
+      "nonvacuity": "The smallest degree supplies both an actual integer coefficient and a support witness via the source formulas.",
+      "quantifiers": "The degree N and the index witness k are natural numbers including zero. The summation index m also starts at zero.",
+      "scope_and_credit": "Hanna’s A324300 OFFSET and EXAMPLE fix this boundary case. TrureTuring’s universal proof covers it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "70c89176dedbc2f138339db8a1d429e243a7c857579663af91a0f423c8b9f833",
+  "repository": "lean4human/L4H-20261210-111542-9313-hanna-a324300-gaussian-shifted-square-parity",
+  "reviewer_operation": "site-review-5LnqSapwUTYsaRE8tY5hdzW5ukmuzygc2a17__fV-ic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A324300 entry supplies the literal series in NAME and FORMULA (1), the zero-based domain in OFFSET, and the constant coefficient in EXAMPLE. COMMENTS and the first term FORMULA give the two parity implications. The frozen target makes the integer-parity context explicit as integrality and applies both directions to the same witness. The alternate generating expressions and additional coefficient assertions have separate source coordinates outside this proposition.",
+  "source_digest": "9214f52e9e2dc793bb21c5e6ce09278cf69eb0b813107536a77f7664bfd3fbfb",
+  "target_id": "proposition"
+}

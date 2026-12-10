@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $i$ be the imaginary unit and define the complex formal power series\n\n$$A(x)=\\sum_{m\\ge 0}x^m\\frac{(x^{m+1}+i)^m}{(1+i x^{m+1})^{m+1}}.$$",
+      "id": "formal-summand",
+      "lean_fragment": "noncomputable def hannaA324300Summand (m : ℕ) : PowerSeries ℂ :=\n  X ^ m * (X ^ (m + 1) + C Complex.I) ^ m *\n    ((1 + C Complex.I * X ^ (m + 1)) ^ (m + 1))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All series operations take place in $\\mathbb C[[x]]$. Each denominator has constant coefficient $1$ and is inverted as a formal series. The leading factor $x^m$ means that only $0\\le m\\le N$ contribute to $[x^N]A(x)$.",
+      "id": "coefficient-window",
+      "lean_fragment": "noncomputable def hannaA324300Series : PowerSeries ℂ :=\n  mk fun N => ∑ m ∈ Finset.range (N + 1), coeff N (hannaA324300Summand m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every $N\\ge 0$ there is an integer $z$ such that\n\n$$[x^N]A(x)=z,\\qquad z\\text{ is odd}\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb N,\\ N=k(k+2).$$\n\nThe equality interprets $z$ in $\\mathbb C$.",
+      "id": "integer-coefficient",
+      "lean_fragment": "∀ N : ℕ, ∃ z : ℤ, coeff N hannaA324300Series = (z : ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$[x^N]A(x)=z,\\qquad z\\text{ is odd}\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb N,\\ N=k(k+2).$$",
+      "id": "odd-support-both-directions",
+      "lean_fragment": "(Odd z ↔ ∃ k : ℕ, N = k * (k + 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All indices start at $0$, and the displayed sum gives $[x^0]A(x)=1$.",
+      "id": "degree-zero",
+      "lean_fragment": "mk fun N => ∑ m ∈ Finset.range (N + 1), coeff N (hannaA324300Summand m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-98bc4fd91ebd0c97a026a1dd8a0206e86f6b778f",
+  "reading": {
+    "en": {
+      "contribution": "The fixed Lean target uses the literal coefficient series and asks for an exact parity criterion for every coefficient, including the constant term.",
+      "credit": "Paul D. Hanna’s OEIS A324300 marks the only-if direction as a conjecture and lists the converse as an assertion. TrureTuring proves integrality and both directions. The entry credits Hanna in 2019.",
+      "motivation": "The degree alone determines which coefficients of this complex formal series are odd. The integrality assertion makes ordinary integer parity applicable.",
+      "statement": "Let $i$ be the imaginary unit and define the complex formal power series\n\n$$A(x)=\\sum_{m\\ge 0}x^m\\frac{(x^{m+1}+i)^m}{(1+i x^{m+1})^{m+1}}.$$\n\nIs it true that for every $N\\ge 0$ there is an integer $z$ such that\n\n$$[x^N]A(x)=z,\\qquad z\\text{ is odd}\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb N,\\ N=k(k+2).$$\n\nThe equality interprets $z$ in $\\mathbb C$. The index $N=0$ is included.",
+      "title": "Hanna’s OEIS A324300 conjecture on odd coefficients at shifted squares"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标按系数实现原文级数，对每个次数要求整数代表与奇系数位置的双向刻画，并包含常数项。",
+      "credit": "Paul D. Hanna 的 OEIS A324300 把奇系数位置的必要条件列为猜想，另列其逆向断言。固定 TrureTuring 声明证明整性及两个方向。条目署名日期为 2019 年。",
+      "motivation": "这道题将复系数形式幂级数的奇系数位置归结为对次数的算术判定。整性结论使每个系数的整数奇偶性有定义。",
+      "statement": "设 $i$ 为虚数单位，定义复系数形式幂级数\n\n$$A(x)=\\sum_{m\\ge 0}x^m\\frac{(x^{m+1}+i)^m}{(1+i x^{m+1})^{m+1}}.$$\n\n问对每个自然数 $N\\ge 0$，是否都存在整数 $z$，满足\n\n$$[x^N]A(x)=z,\\qquad z\\equiv 1\\pmod{2}\\ \\Longleftrightarrow\\ \\exists k\\in\\mathbb N,\\ N=k(k+2).$$\n\n第一个等式将 $z$ 视为复数。指标包括 $N=0$。",
+      "title": "Hanna 的 OEIS A324300 猜想：奇系数与平移平方数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111542-9313-hanna-a324300-gaussian-shifted-square-parity",
+  "review_scope": {
+    "boundary_cases": "At N=0 the window has only m=0 and gives constant coefficient one. The integer witness is one and k=0 verifies the index condition.",
+    "correspondence": {
+      "conclusion": "At every degree the complex coefficient equals an integer cast to ℂ. That integer is odd exactly when some natural k satisfies N=k(k+2).",
+      "correspondence": "The three frozen Lean definitions encode the absolute placement of each power and the inverse, the coefficient window, and the integer equality conjoined with the biconditional. The accepted Chinese congruence agrees with integer Odd.",
+      "definitions": "Use the formal series ring over ℂ, the imaginary unit, the literal powered quotient with leading power m, and the finite coefficient window from zero through N.",
+      "hypotheses": "N is a natural number. The denominator is a formal unit by construction, and integrality belongs to the conclusion. The target has no additional side conditions.",
+      "reviewer": "site-review-5LnqSapwUTYsaRE8tY5hdzW5ukmuzygc2a17__fV-ic",
+      "scope": "The target covers A324300 integrality and shifted-square parity. Companion A323689 and the sign, vanishing, prime-index and alternate-series statements have separate source coordinates.",
+      "source_statement": "A324300 NAME and FORMULA (1) give the series. COMMENTS line 2 gives the only-if conjecture, and the first term FORMULA gives the converse."
+    },
+    "dependencies": "The frozen definitions use Mathlib power-series operations and integer parity. The solution cites the separately pinned TrureTuring theorem for the same proposition.",
+    "domains": "The series is formal over the complex numbers. N, m and k are natural numbers including zero, and the coefficient representative z is an ordinary integer.",
+    "nonvacuity": "The literal series has a coefficient at every degree. The source example gives one at degree zero and zero at degree one, exhibiting both types of index.",
+    "preparer": "site-publication-98bc4fd91ebd0c97a026a1dd8a0206e86f6b778f",
+    "reviewer": "site-review-5LnqSapwUTYsaRE8tY5hdzW5ukmuzygc2a17__fV-ic",
+    "source_sha256": "9214f52e9e2dc793bb21c5e6ce09278cf69eb0b813107536a77f7664bfd3fbfb",
+    "target_digest": "a9032ab1c19fe5478a22ee6a0c1a0fcf95a9c02a9fd02064943b80b1daf3fe45"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "COMMENTS (%C), second line, “Odd terms occur only at n = k*(k+2) for k >= 0 (conjecture);” FORMULA (%F), first line under “FORMULAS INVOLVING TERMS,” gives the converse. NAME (%N) and FORMULA (1) give the series, OFFSET (%O) starts it at 0, and AUTHOR (%A) credits Paul D. Hanna on 21 February 2019.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the restriction on odd indices in OEIS A324300 and listed its converse in FORMULA. The cited TrureTuring result proves the full equivalence and integrality of the coefficients, including degree zero.",
+    "revision": "98bc4fd91ebd0c97a026a1dd8a0206e86f6b778f",
+    "sha256": "9214f52e9e2dc793bb21c5e6ce09278cf69eb0b813107536a77f7664bfd3fbfb"
+  },
+  "source_digest": "9214f52e9e2dc793bb21c5e6ce09278cf69eb0b813107536a77f7664bfd3fbfb",
+  "sources": {
+    "README.md": {
+      "sha256": "9214f52e9e2dc793bb21c5e6ce09278cf69eb0b813107536a77f7664bfd3fbfb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\nnoncomputable def hannaA324300Summand (m : ℕ) : PowerSeries ℂ :=\n  X ^ m * (X ^ (m + 1) + C Complex.I) ^ m *\n    ((1 + C Complex.I * X ^ (m + 1)) ^ (m + 1))⁻¹\n\nnoncomputable def hannaA324300Series : PowerSeries ℂ :=\n  mk fun N => ∑ m ∈ Finset.range (N + 1), coeff N (hannaA324300Summand m)\n\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, ∃ z : ℤ, coeff N hannaA324300Series = (z : ℂ) ∧\n    (Odd z ↔ ∃ k : ℕ, N = k * (k + 2))\n",
+    "state": "preparing",
+    "target_digest": "a9032ab1c19fe5478a22ee6a0c1a0fcf95a9c02a9fd02064943b80b1daf3fe45"
+  },
+  "target_id": "proposition"
+}
